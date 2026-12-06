@@ -114,11 +114,11 @@ h1 {
     .center { text-align: center; }
 
     .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin-top: 30px;
-    }
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
 
     .card {
   background: #f3eff8;
@@ -168,6 +168,21 @@ h1 {
       nav a { margin: 0 7px; }
       .hero { padding: 60px 20px; }
     }
+    @media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 22px;
+  }
+}
   </style>
 </head>
 <body>
