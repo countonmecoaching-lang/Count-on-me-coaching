@@ -113,31 +113,44 @@ h1 {
 
     .center { text-align: center; }
 
-    .cards {
+.cards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 24px;
   margin-top: 30px;
 }
 
-    .card {
+.card {
   background: #f3eff8;
   border: 1px solid #d9cce9;
   border-radius: 18px;
   padding: 30px;
   box-shadow: 0 4px 14px rgba(71, 49, 95, 0.07);
+  display: flex;
+  flex-direction: column;
 }
-    .card h3 { color: var(--purple); }
 
-     .soft { background: #eee6f5; } 
+.card h3 {
+  color: var(--purple);
+  min-height: 2.5em;
+  margin-top: 0;
+}
 
-    .highlight {
-      background: white;
-      border-left: 4px solid var(--purple);
-      padding: 18px 22px;
-      margin: 40px 0 10px;
-    }
+.card p:first-of-type {
+  min-height: 3.2em;
+}
+@media (max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
 
+  .card h3,
+  .card p:first-of-type {
+    min-height: 0;
+  }
+}
     .contact {
       text-align: center;
       background: var(--deep-purple);
